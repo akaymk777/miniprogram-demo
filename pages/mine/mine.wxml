@@ -1,0 +1,49 @@
+<!--
+  ========================================
+  mine.wxml — "我的"页面
+  展示：用户信息 / API 调用 / 页面跳转
+  ========================================
+-->
+
+<view class="container">
+  <!-- 用户信息卡片 — 演示条件渲染 -->
+  <view class="user-card card">
+    <view class="avatar-area" wx:if="{{hasUserInfo}}">
+      <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+      <text class="nickname">{{userInfo.nickName}}</text>
+    </view>
+
+    <!-- 未授权状态 -->
+    <view class="avatar-area" wx:else>
+      <view class="avatar-placeholder" bindtap="getUserProfile">👤</view>
+      <text class="login-tip" bindtap="getUserProfile">点击获取微信头像昵称</text>
+    </view>
+  </view>
+
+  <!-- 统计面板 — 使用 grid 布局 -->
+  <view class="stats-card card">
+    <view class="stat-item" wx:for="{{stats}}" wx:key="label">
+      <text class="stat-num">{{item.value}}</text>
+      <text class="stat-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单列表 -->
+  <view class="menu-list">
+    <!--
+      bindtap 事件传参：使用 data-* 属性
+      navigateTo 页面跳转：不传页面路径则仅展示提示
+    -->
+    <view class="menu-item" wx:for="{{menus}}" wx:key="title" bindtap="onMenuTap" data-type="{{item.type}}">
+      <text class="menu-icon">{{item.icon}}</text>
+      <text class="menu-title">{{item.title}}</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text>v1.0.0</text>
+    <text class="powered">Powered by WeChat MiniProgram</text>
+  </view>
+</view>

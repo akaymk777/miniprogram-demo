@@ -1,0 +1,91 @@
+<!--
+  ========================================
+  index.wxml — 任务列表页面
+  类比：C 中的数据结构展示层
+  WXML = 微信的 HTML
+  ========================================
+-->
+
+<view class="container">
+  <!--
+    1. 数据绑定 {{ }} — 类似 C 的 printf("%d", var)
+       将 JS 中的数据渲染到界面上
+  -->
+  <view class="header-card card">
+    <text class="title">📋 任务清单</text>
+    <text class="subtitle">已完成 {{completedCount}} / {{tasks.length}} 项</text>
+
+    <!-- 进度条 — 展示条件渲染 wx:if 和计算属性 -->
+    <view class="progress-bar" wx:if="{{tasks.length > 0}}">
+      <view class="progress-fill" style="width: {{progress}}%;"></view>
+    </view>
+  </view>
+
+  <!--
+    2. 输入区域 — 事件处理 bind*
+       bindinput: 输入事件
+       bindtap:   点击事件
+  -->
+  <view class="input-card card">
+    <input
+      class="task-input"
+      placeholder="请输入新任务..."
+      value="{{inputValue}}"
+      bindinput="onInputChange"
+      confirm-type="done"
+      bindconfirm="addTask"
+      maxlength="50"
+    />
+    <button
+      class="add-btn"
+      size="mini"
+      type="primary"
+      bindtap="addTask"
+      disabled="{{inputValue === ''}}"
+    >
+      添加
+    </button>
+  </view>
+
+  <!--
+    3. 列表渲染 wx:for — 类似 C 的 for 循环
+       wx:key 用于性能优化（类似 React 的 key）
+       data-* 传递自定义数据到事件处理函数
+  -->
+  <view class="task-list">
+    <block wx:for="{{tasks}}" wx:key="id">
+      <view class="task-item card {{item.done ? 'task-done' : ''}}">
+
+        <!-- 完成状态切换 -->
+        <view
+          class="checkbox {{item.done ? 'checked' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="toggleTask"
+        >
+          <text wx:if="{{item.done}}">✓</text>
+        </view>
+
+        <!-- 任务内容 -->
+        <view class="task-body">
+          <text class="task-text">{{item.text}}</text>
+          <text class="task-time">{{item.createTime}}</text>
+        </view>
+
+        <!-- 删除按钮 -->
+        <view
+          class="delete-btn"
+          data-id="{{item.id}}"
+          bindtap="deleteTask"
+        >
+          🗑
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 — 条件渲染 wx:if / wx:else -->
+    <view class="empty-state" wx:if="{{tasks.length === 0}}">
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">还没有任务，快来添加吧！</text>
+    </view>
+  </view>
+</view>
